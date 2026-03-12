@@ -1,294 +1,141 @@
-# TechStore — E-Commerce con Design Liquid Glass
+# 🛒 TechStore — E-Commerce Liquid Glass
 
-Un'applicazione e-commerce completa dedicata a prodotti tecnologici, con un'estetica ispirata al design **Liquid Glass** di iOS 26. Frontend in HTML/CSS/JS vanilla, backend Node.js/Express, database Supabase (PostgreSQL).
+<div align="center">
+
+**Un e-commerce moderno per prodotti tech, con design ispirato al Liquid Glass di iOS 26.**
+
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Vercel-000?style=for-the-badge&logo=vercel)](https://frontend-one-sigma-91.vercel.app)
+[![Backend API](https://img.shields.io/badge/⚡_API-Render-46E3B7?style=for-the-badge&logo=render)](https://e-commerce-techstore-how2.onrender.com/api/health)
+[![GitHub Repo](https://img.shields.io/badge/📦_Repo-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/AleCicee/E-Commerce-TechStore)
+
+</div>
 
 ---
 
-## Screenshot
+## 🔗 Link
 
-> **Hero**: Vetrina prodotti con effetto glassmorphism e gradiente mesh  
-> **Prodotti**: Griglia di card con backdrop-filter blur, sconti in badge  
-> **Admin**: Dashboard con tab per gestione catalogo, sconti e ordini
+| Servizio | URL |
+|----------|-----|
+| **Frontend** | [frontend-one-sigma-91.vercel.app](https://frontend-one-sigma-91.vercel.app) |
+| **Backend API** | [e-commerce-techstore-how2.onrender.com](https://e-commerce-techstore-how2.onrender.com/api/health) |
+| **Repository** | [github.com/AleCicee/E-Commerce-TechStore](https://github.com/AleCicee/E-Commerce-TechStore) |
+
+> ⚠️ Il backend su Render (piano gratuito) va in sleep dopo 15 minuti di inattività. La prima richiesta può richiedere ~30 secondi per il cold start.
 
 ---
 
-## Tecnologie
+## 🔐 Accesso & Login
 
-| Layer | Stack |
-|-------|-------|
-| **Frontend** | HTML5, CSS3 (Flexbox, Grid, `backdrop-filter`), JavaScript vanilla |
+Puoi registrare un nuovo account oppure usare le credenziali di test:
+
+| Ruolo | Email | Password | Accesso |
+|-------|-------|----------|---------|
+| **Admin** | `admin@test.com` | `admin123` | Dashboard admin, gestione prodotti/sconti/ordini |
+| **Utente** | `user@test.com` | `user123` | Navigazione, carrello, checkout, storico ordini |
+
+### Come accedere
+1. Vai su [**TechStore**](https://frontend-one-sigma-91.vercel.app)
+2. Clicca **Accedi** nella navbar
+3. Inserisci email e password
+4. Se accedi come admin, vedrai il link **Admin** nella navbar
+
+---
+
+## ✨ Funzionalità
+
+### 🛍️ Esperienza Utente
+- **Catalogo** — 50 prodotti tech reali con immagini, suddivisi in 6 categorie (Smartphone, Laptop, Tablet, Audio, Wearable, Accessori)
+- **Ricerca & Filtri** — Barra di ricerca in tempo reale, filtro per categoria, ordinamento per prezzo/nome
+- **Sconti** — Badge percentuale sui prodotti scontati con prezzo originale barrato
+- **Carrello** — Aggiunta/rimozione prodotti, modifica quantità, totale aggiornato (salvato nel browser)
+- **Checkout** — Form con dati spedizione e pagamento simulato
+- **Storico Ordini** — Visualizza i tuoi ordini con dettagli e stato di avanzamento
+
+### 🔧 Dashboard Admin
+- **Gestione Catalogo** — Crea, modifica ed elimina prodotti con upload immagine
+- **Gestione Sconti** — Applica sconti percentuali con data inizio/fine
+- **Gestione Ordini** — Visualizza tutti gli ordini e aggiorna lo stato (In elaborazione → Spedito → Consegnato / Annullato)
+
+### 🎨 Design Liquid Glass
+- Estetica **glassmorphism** con `backdrop-filter: blur()` e bordi semitrasparenti
+- Sfondo a **gradiente mesh animato**
+- Card con effetti hover (translateY + scale)
+- Animazioni CSS con stagger sulla griglia prodotti
+- **Fully responsive**: desktop, tablet e mobile
+
+---
+
+## 🏗️ Tech Stack
+
+| Layer | Tecnologia |
+|-------|-----------|
+| **Frontend** | HTML5, CSS3 (Flexbox, Grid, backdrop-filter), JavaScript vanilla |
 | **Backend** | Node.js, Express.js |
 | **Database** | Supabase (PostgreSQL) |
-| **Storage** | Supabase Storage (bucket `product-images`) |
-| **Auth** | JWT (`jsonwebtoken`) + bcrypt |
-| **Deploy** | Vercel (frontend) + Render (backend) |
+| **Storage** | Supabase Storage |
+| **Autenticazione** | JWT + bcrypt |
+| **Deploy Frontend** | Vercel |
+| **Deploy Backend** | Render |
 
 ---
 
-## Struttura Progetto
+## 📡 API Endpoints
+
+Base URL: `https://e-commerce-techstore-how2.onrender.com/api`
+
+| Metodo | Endpoint | Auth | Descrizione |
+|--------|----------|------|-------------|
+| `GET` | `/health` | — | Health check |
+| `POST` | `/auth/register` | — | Registrazione |
+| `POST` | `/auth/login` | — | Login (restituisce JWT) |
+| `GET` | `/products` | — | Lista prodotti con sconti |
+| `GET` | `/products/categories` | — | Categorie disponibili |
+| `GET` | `/products/:id` | — | Dettaglio prodotto |
+| `POST` | `/products` | Admin | Crea prodotto |
+| `PUT` | `/products/:id` | Admin | Modifica prodotto |
+| `DELETE` | `/products/:id` | Admin | Elimina prodotto |
+| `POST` | `/upload` | Admin | Upload immagine |
+| `GET` | `/discounts` | — | Sconti attivi |
+| `POST` | `/discounts` | Admin | Crea sconto |
+| `DELETE` | `/discounts/:id` | Admin | Elimina sconto |
+| `POST` | `/orders` | User | Crea ordine |
+| `GET` | `/orders/my` | User | I miei ordini |
+| `GET` | `/orders/all` | Admin | Tutti gli ordini |
+| `PUT` | `/orders/:id/status` | Admin | Aggiorna stato |
+
+---
+
+## 📂 Struttura del Progetto
 
 ```
 E-Commerce/
-├── backend/
-│   ├── config/
-│   │   └── supabase.js
-│   ├── middleware/
-│   │   ├── authenticate.js
-│   │   └── authorizeAdmin.js
-│   ├── routes/
-│   │   ├── auth.js
-│   │   ├── discounts.js
-│   │   ├── orders.js
-│   │   ├── products.js
-│   │   └── upload.js
-│   ├── seeds/
-│   │   ├── data/
-│   │   │   └── products.json    # 50 prodotti seed
-│   │   ├── seedAdmin.js
-│   │   └── seedProducts.js
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-├── frontend/
-│   ├── css/
-│   │   ├── global.css
-│   │   ├── components.css
-│   │   ├── animations.css
-│   │   └── pages.css
-│   ├── js/
-│   │   ├── config.js
-│   │   ├── utils.js
-│   │   ├── auth.js
-│   │   ├── products.js
-│   │   ├── cart.js
-│   │   ├── checkout.js
-│   │   ├── orders.js
-│   │   └── admin.js
-│   ├── index.html         # Vetrina
-│   ├── login.html
-│   ├── register.html
-│   ├── cart.html
-│   ├── checkout.html
-│   ├── orders.html
-│   └── admin.html          # Dashboard admin
-├── .gitignore
+├── backend/              # API Node.js/Express
+│   ├── config/           # Configurazione Supabase
+│   ├── middleware/        # Auth JWT & ruoli
+│   ├── routes/           # Endpoint API (auth, products, orders, discounts, upload)
+│   ├── seeds/            # Script seed (admin + 50 prodotti)
+│   └── server.js         # Entry point
+├── frontend/             # UI statica
+│   ├── css/              # Stili (global, components, animations, pages)
+│   ├── js/               # Logica (auth, products, cart, checkout, orders, admin)
+│   ├── index.html        # Homepage / Vetrina
+│   ├── login.html        # Login
+│   ├── register.html     # Registrazione
+│   ├── cart.html         # Carrello
+│   ├── checkout.html     # Checkout
+│   ├── orders.html       # Storico ordini
+│   └── admin.html        # Dashboard admin
 └── README.md
 ```
 
 ---
 
-## Setup Locale
+## 👤 Autore
 
-### 1. Prerequisiti
-
-- Node.js >= 18
-- Account [Supabase](https://supabase.com) (piano gratuito)
-
-### 2. Configurazione Supabase
-
-1. Crea un nuovo progetto su Supabase
-2. Esegui le seguenti query SQL nell'editor SQL di Supabase:
-
-```sql
--- Abilita uuid
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
--- Utenti
-CREATE TABLE users (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  name TEXT NOT NULL,
-  email TEXT UNIQUE NOT NULL,
-  password TEXT NOT NULL,
-  role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
-  created_at TIMESTAMPTZ DEFAULT now()
-);
-
--- Prodotti
-CREATE TABLE products (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  name TEXT NOT NULL,
-  description TEXT,
-  price NUMERIC(10,2) NOT NULL,
-  category TEXT,
-  image_url TEXT,
-  created_at TIMESTAMPTZ DEFAULT now()
-);
-
--- Sconti
-CREATE TABLE discounts (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  product_id UUID REFERENCES products(id) ON DELETE CASCADE,
-  percentage INTEGER NOT NULL CHECK (percentage BETWEEN 1 AND 99),
-  start_date DATE NOT NULL,
-  end_date DATE NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT now()
-);
-
--- Ordini
-CREATE TABLE orders (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  user_id UUID REFERENCES users(id),
-  total NUMERIC(10,2) NOT NULL,
-  status TEXT NOT NULL DEFAULT 'In elaborazione'
-    CHECK (status IN ('In elaborazione', 'Spedito', 'Consegnato', 'Annullato')),
-  created_at TIMESTAMPTZ DEFAULT now()
-);
-
--- Dettaglio ordini
-CREATE TABLE order_items (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  order_id UUID REFERENCES orders(id) ON DELETE CASCADE,
-  product_id UUID REFERENCES products(id),
-  quantity INTEGER NOT NULL,
-  price_at_purchase NUMERIC(10,2) NOT NULL
-);
-```
-
-3. Crea un bucket Storage chiamato `product-images` con accesso pubblico in lettura.
-
-### 3. Backend
-
-```bash
-cd backend
-cp .env.example .env
-```
-
-Compila il file `.env`:
-
-```env
-PORT=3000
-SUPABASE_URL=https://tuoprogetto.supabase.co
-SUPABASE_SERVICE_KEY=eyJ...tua_service_key
-JWT_SECRET=una_stringa_segreta_random
-FRONTEND_URL=http://localhost:5500
-```
-
-Installa dipendenze e avvia:
-
-```bash
-npm install
-node server.js
-```
-
-### 4. Seed Dati
-
-```bash
-# Crea utenti admin e user di test
-node seeds/seedAdmin.js
-
-# Inserisce 50 prodotti con upload immagini su Supabase Storage
-node seeds/seedProducts.js
-```
-
-### 5. Frontend
-
-Apri la cartella `frontend/` con un server locale:
-
-- **VS Code**: usa l'estensione Live Server → click destro su `index.html` → "Open with Live Server"
-- **Alternativa**: `npx serve frontend` oppure `python -m http.server 5500 -d frontend`
-
-> Assicurati che `FRONTEND_URL` nel `.env` corrisponda all'origine del frontend per CORS.
+**Alessandro Cicerchia** — [@AleCicee](https://github.com/AleCicee)
 
 ---
 
-## Credenziali di Test
-
-| Ruolo | Email | Password |
-|-------|-------|----------|
-| **Admin** | admin@test.com | admin123 |
-| **User** | user@test.com | user123 |
-
----
-
-## API Endpoints
-
-### Auth
-| Metodo | Endpoint | Descrizione |
-|--------|----------|-------------|
-| POST | `/api/auth/register` | Registrazione utente |
-| POST | `/api/auth/login` | Login utente |
-
-### Prodotti
-| Metodo | Endpoint | Auth | Descrizione |
-|--------|----------|------|-------------|
-| GET | `/api/products` | — | Lista prodotti (con sconti attivi) |
-| GET | `/api/products/categories` | — | Lista categorie |
-| GET | `/api/products/:id` | — | Dettaglio prodotto |
-| POST | `/api/products` | Admin | Crea prodotto |
-| PUT | `/api/products/:id` | Admin | Modifica prodotto |
-| DELETE | `/api/products/:id` | Admin | Elimina prodotto |
-
-### Upload
-| Metodo | Endpoint | Auth | Descrizione |
-|--------|----------|------|-------------|
-| POST | `/api/upload` | Admin | Upload immagine (multipart/form-data) |
-
-### Sconti
-| Metodo | Endpoint | Auth | Descrizione |
-|--------|----------|------|-------------|
-| GET | `/api/discounts` | — | Sconti attivi |
-| GET | `/api/discounts/all` | Admin | Tutti gli sconti |
-| POST | `/api/discounts` | Admin | Crea sconto |
-| DELETE | `/api/discounts/:id` | Admin | Elimina sconto |
-
-### Ordini
-| Metodo | Endpoint | Auth | Descrizione |
-|--------|----------|------|-------------|
-| POST | `/api/orders` | User | Crea ordine |
-| GET | `/api/orders/my` | User | I miei ordini |
-| GET | `/api/orders/all` | Admin | Tutti gli ordini |
-| PUT | `/api/orders/:id/status` | Admin | Aggiorna stato ordine |
-
-### Health
-| Metodo | Endpoint | Descrizione |
-|--------|----------|-------------|
-| GET | `/api/health` | Health check |
-
----
-
-## Funzionalità
-
-### Utente
-- Registrazione e login con JWT
-- Vetrina prodotti con ricerca, filtri per categoria, ordinamento
-- Carrello (localStorage) con quantità modificabili
-- Checkout simulato con riepilogo ordine
-- Storico ordini con dettagli e stato
-
-### Admin
-- Dashboard con 3 tab: Catalogo, Sconti, Ordini
-- CRUD prodotti con upload immagine su Supabase Storage
-- Gestione sconti (percentuale, date inizio/fine)
-- Gestione ordini: aggiornamento stato (In elaborazione → Spedito → Consegnato / Annullato)
-
-### Design
-- Estetica **Liquid Glass** (iOS 26): glassmorphism con `backdrop-filter: blur()`
-- Gradiente mesh animato come sfondo
-- Card con effetti hover (translateY + scale)
-- Animazioni CSS con stagger per la griglia prodotti
-- Design completamente responsive (desktop, tablet, mobile)
-
----
-
-## Deploy
-
-### Frontend → Vercel
-1. Push su GitHub
-2. Collega il repo su [vercel.com](https://vercel.com)
-3. Root directory: `frontend`
-4. Build command: nessuno (file statici)
-5. Aggiorna `API_BASE_URL` in `frontend/js/config.js` con l'URL del backend su Render
-
-### Backend → Render
-1. Collega il repo su [render.com](https://render.com)
-2. Root directory: `backend`
-3. Build command: `npm install`
-4. Start command: `node server.js`
-5. Aggiungi le variabili d'ambiente dal `.env`
-6. Aggiorna `FRONTEND_URL` con il dominio Vercel
-
----
-
-## Licenza
+## 📄 Licenza
 
 Progetto dimostrativo — uso libero per scopi educativi.
