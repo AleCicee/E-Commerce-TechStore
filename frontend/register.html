@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore — Registrati</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <nav class="navbar glass" id="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        TechStore
+      </a>
+      <div class="navbar-links" id="navbar-links">
+        <a href="index.html" class="nav-link">Vetrina</a>
+        <a href="cart.html" class="nav-link nav-cart-link">
+          Carrello
+          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="orders.html" class="nav-link nav-orders-link" style="display:none">I Miei Ordini</a>
+        <a href="admin.html" class="nav-link nav-admin-link" style="display:none">Dashboard</a>
+      </div>
+      <div class="navbar-actions" id="navbar-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm nav-login-btn">Accedi</a>
+        <a href="register.html" class="btn btn-primary btn-sm nav-register-btn">Registrati</a>
+        <button class="btn btn-secondary btn-sm nav-logout-btn" style="display:none" onclick="logout()">Esci</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="auth-page">
+    <div class="auth-card glass anim-scale-in">
+      <h2>Registrati</h2>
+      <p class="text-secondary">Crea un nuovo account per iniziare</p>
+
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label for="name">Nome</label>
+          <input type="text" class="form-control" id="name" placeholder="Il tuo nome" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" class="form-control" id="email" placeholder="nome@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" class="form-control" id="password" placeholder="Almeno 6 caratteri" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label for="confirm-password">Conferma Password</label>
+          <input type="password" class="form-control" id="confirm-password" placeholder="Ripeti la password" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Crea Account</button>
+      </form>
+
+      <p class="auth-switch">Hai già un account? <a href="login.html">Accedi</a></p>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

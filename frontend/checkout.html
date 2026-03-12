@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore — Checkout</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <nav class="navbar glass" id="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        TechStore
+      </a>
+      <div class="navbar-links" id="navbar-links">
+        <a href="index.html" class="nav-link">Vetrina</a>
+        <a href="cart.html" class="nav-link nav-cart-link">
+          Carrello
+          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="orders.html" class="nav-link nav-orders-link" style="display:none">I Miei Ordini</a>
+        <a href="admin.html" class="nav-link nav-admin-link" style="display:none">Dashboard</a>
+      </div>
+      <div class="navbar-actions" id="navbar-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm nav-login-btn">Accedi</a>
+        <a href="register.html" class="btn btn-primary btn-sm nav-register-btn">Registrati</a>
+        <button class="btn btn-secondary btn-sm nav-logout-btn" style="display:none" onclick="logout()">Esci</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="checkout-page">
+    <h2 class="page-title anim-fade-in">Checkout</h2>
+
+    <div class="checkout-grid">
+      <!-- Form -->
+      <div class="checkout-form-wrapper glass anim-fade-in-up">
+        <h3>Dati di Spedizione</h3>
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="full-name">Nome Completo</label>
+            <input type="text" class="form-control" id="full-name" required placeholder="Mario Rossi">
+          </div>
+          <div class="form-group">
+            <label for="address">Indirizzo</label>
+            <input type="text" class="form-control" id="address" required placeholder="Via Roma 1, Milano">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">Città</label>
+              <input type="text" class="form-control" id="city" required placeholder="Milano">
+            </div>
+            <div class="form-group">
+              <label for="zip">CAP</label>
+              <input type="text" class="form-control" id="zip" required placeholder="20100" pattern="[0-9]{5}">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefono</label>
+            <input type="tel" class="form-control" id="phone" placeholder="+39 333 1234567">
+          </div>
+
+          <div class="checkout-payment glass" style="margin-top:20px;">
+            <h4>Pagamento (simulato)</h4>
+            <div class="form-group">
+              <label for="card-number">Numero Carta</label>
+              <input type="text" class="form-control" id="card-number" placeholder="4242 4242 4242 4242" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expiry">Scadenza</label>
+                <input type="text" class="form-control" id="expiry" placeholder="12/28" required>
+              </div>
+              <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="text" class="form-control" id="cvv" placeholder="123" required>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block mt-2">Conferma Ordine</button>
+        </form>
+      </div>
+
+      <!-- Summary -->
+      <div class="checkout-summary glass anim-fade-in-up" style="animation-delay:0.1s">
+        <h3>Riepilogo Ordine</h3>
+        <div class="checkout-items" id="checkout-items">
+          <div class="spinner"></div>
+        </div>
+        <div class="checkout-total">
+          <span>Totale</span>
+          <span id="checkout-total" style="font-size:1.4rem;font-weight:800">€0,00</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer glass">
+    <p>&copy; 2025 TechStore — Progetto dimostrativo</p>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

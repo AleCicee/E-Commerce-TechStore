@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore — Dashboard Admin</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <nav class="navbar glass" id="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        TechStore
+      </a>
+      <div class="navbar-links" id="navbar-links">
+        <a href="index.html" class="nav-link">Vetrina</a>
+        <a href="cart.html" class="nav-link nav-cart-link">
+          Carrello
+          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+        <a href="orders.html" class="nav-link nav-orders-link" style="display:none">I Miei Ordini</a>
+        <a href="admin.html" class="nav-link active nav-admin-link" style="display:none">Dashboard</a>
+      </div>
+      <div class="navbar-actions" id="navbar-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm nav-login-btn">Accedi</a>
+        <a href="register.html" class="btn btn-primary btn-sm nav-register-btn">Registrati</a>
+        <button class="btn btn-secondary btn-sm nav-logout-btn" style="display:none" onclick="logout()">Esci</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="admin-page">
+    <h2 class="page-title anim-fade-in">Dashboard Admin</h2>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="tab-products">Catalogo</button>
+      <button class="tab-btn" data-tab="tab-discounts">Sconti</button>
+      <button class="tab-btn" data-tab="tab-orders">Ordini</button>
+    </div>
+
+    <!-- TAB: Products -->
+    <div class="tab-content active" id="tab-products">
+      <!-- Add Product Form -->
+      <div class="admin-form glass anim-fade-in-up">
+        <h3>Aggiungi Prodotto</h3>
+        <form id="product-form">
+          <div class="form-row">
+            <div class="form-group" style="flex:2">
+              <label for="product-name">Nome *</label>
+              <input type="text" class="form-control" id="product-name" required placeholder="es. iPhone 16 Pro">
+            </div>
+            <div class="form-group" style="flex:1">
+              <label for="product-category">Categoria</label>
+              <input type="text" class="form-control" id="product-category" placeholder="es. Smartphone">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="product-description">Descrizione</label>
+            <textarea class="form-control" id="product-description" rows="3" placeholder="Descrizione del prodotto..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="product-price">Prezzo (€) *</label>
+              <input type="number" class="form-control" id="product-price" required step="0.01" min="0.01" placeholder="1299.00">
+            </div>
+            <div class="form-group">
+              <label for="product-image">Immagine (upload)</label>
+              <input type="file" class="form-control" id="product-image" accept="image/jpeg,image/png,image/webp">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="product-image-url">Oppure: URL Immagine</label>
+            <input type="url" class="form-control" id="product-image-url" placeholder="https://...">
+          </div>
+          <button type="submit" class="btn btn-primary">Crea Prodotto</button>
+        </form>
+      </div>
+
+      <!-- Products Table -->
+      <div class="admin-table-wrapper glass anim-fade-in-up" style="animation-delay:0.1s">
+        <h3>Prodotti nel Catalogo</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Prodotto</th>
+                <th>Prezzo</th>
+                <th>Sconto</th>
+                <th>Prezzo Finale</th>
+                <th>Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody">
+              <tr><td colspan="5"><div class="spinner"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Discounts -->
+    <div class="tab-content" id="tab-discounts">
+      <div class="admin-form glass anim-fade-in-up">
+        <h3>Crea Sconto</h3>
+        <form id="discount-form">
+          <div class="form-group">
+            <label for="discount-product">Prodotto *</label>
+            <select class="form-control" id="discount-product" required>
+              <option value="">Seleziona prodotto...</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="discount-percentage">Sconto (%) *</label>
+              <input type="number" class="form-control" id="discount-percentage" required min="1" max="99" placeholder="15">
+            </div>
+            <div class="form-group">
+              <label for="discount-start">Data Inizio *</label>
+              <input type="date" class="form-control" id="discount-start" required>
+            </div>
+            <div class="form-group">
+              <label for="discount-end">Data Fine *</label>
+              <input type="date" class="form-control" id="discount-end" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Crea Sconto</button>
+        </form>
+      </div>
+
+      <div class="admin-table-wrapper glass anim-fade-in-up" style="animation-delay:0.1s">
+        <h3>Sconti Attivi</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Prodotto</th>
+                <th>Sconto</th>
+                <th>Inizio</th>
+                <th>Fine</th>
+                <th>Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="admin-discounts-tbody">
+              <tr><td colspan="5"><div class="spinner"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Orders -->
+    <div class="tab-content" id="tab-orders">
+      <div class="admin-table-wrapper glass anim-fade-in-up">
+        <h3>Gestione Ordini</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Utente</th>
+                <th>Prodotti</th>
+                <th>Totale</th>
+                <th>Stato</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <tr><td colspan="6"><div class="spinner"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer glass">
+    <p>&copy; 2025 TechStore — Progetto dimostrativo</p>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
