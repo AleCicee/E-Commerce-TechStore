@@ -8,44 +8,46 @@
 /* ========== CUSTOM PROPERTIES ========== */
 :root {
   /* Glass */
-  --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-bg-hover: rgba(255, 255, 255, 0.14);
-  --glass-border: rgba(255, 255, 255, 0.18);
-  --glass-border-hover: rgba(255, 255, 255, 0.35);
-  --glass-blur: 24px;
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.10);
+  --glass-bg-strong: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-hover: rgba(255, 255, 255, 0.28);
+  --glass-blur: 28px;
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.06);
+  --glass-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
 
   /* Accent */
-  --accent: #007AFF;
-  --accent-hover: #0A84FF;
-  --accent-gradient: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
-  --accent-glow: 0 0 20px rgba(0, 122, 255, 0.4);
-  --danger: #FF453A;
-  --danger-hover: #FF6961;
-  --success: #30D158;
-  --warning: #FF9F0A;
+  --accent: #5E9EFF;
+  --accent-hover: #7AB4FF;
+  --accent-gradient: linear-gradient(135deg, #5E9EFF 0%, #8B6CE7 50%, #C77DFF 100%);
+  --accent-gradient-subtle: linear-gradient(135deg, rgba(94,158,255,0.15) 0%, rgba(139,108,231,0.15) 50%, rgba(199,125,255,0.15) 100%);
+  --accent-glow: 0 0 24px rgba(94, 158, 255, 0.35), 0 0 80px rgba(139, 108, 231, 0.15);
+  --danger: #FF6B6B;
+  --danger-hover: #FF8787;
+  --success: #51CF66;
+  --warning: #FFC078;
 
   /* Text */
-  --text-primary: #FFFFFF;
-  --text-secondary: rgba(255, 255, 255, 0.65);
-  --text-tertiary: rgba(255, 255, 255, 0.4);
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-tertiary: rgba(255, 255, 255, 0.3);
 
   /* Background */
-  --bg-primary: #0A0A1A;
-  --bg-gradient: linear-gradient(135deg, #0A0A1A 0%, #1A1040 30%, #0D1B2A 60%, #0A0A1A 100%);
+  --bg-primary: #050510;
+  --bg-gradient: linear-gradient(160deg, #050510 0%, #0F0A2A 25%, #0A1628 50%, #120B1E 75%, #050510 100%);
 
   /* Radius */
   --radius-xs: 8px;
   --radius-sm: 12px;
   --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-pill: 100px;
 
   /* Spacing */
-  --nav-height: 72px;
-  --container-max: 1320px;
+  --nav-height: 68px;
+  --container-max: 1280px;
   --gap: 20px;
 }
 
@@ -68,30 +70,37 @@ body {
   position: relative;
 }
 
-/* Ambient light blobs */
+/* Ambient mesh gradient blobs */
 body::before,
 body::after {
   content: '';
   position: fixed;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.3;
+  filter: blur(150px);
+  opacity: 0.2;
   z-index: -1;
   pointer-events: none;
+  animation: meshFloat 20s ease-in-out infinite alternate;
 }
 body::before {
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, #5856D6, transparent 70%);
-  top: -200px;
-  right: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, #8B6CE7, transparent 70%);
+  top: -300px;
+  right: -250px;
 }
 body::after {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, #007AFF, transparent 70%);
-  bottom: -150px;
-  left: -150px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #5E9EFF, transparent 70%);
+  bottom: -200px;
+  left: -200px;
+  animation-delay: -10s;
+}
+
+@keyframes meshFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -20px) scale(1.1); }
 }
 
 /* ========== TYPOGRAPHY ========== */
@@ -124,8 +133,8 @@ a:hover { color: var(--accent-hover); }
 
 /* ========== MAIN CONTENT ========== */
 main {
-  padding-top: calc(var(--nav-height) + 32px);
-  padding-bottom: 60px;
+  padding-top: calc(var(--nav-height) + 40px);
+  padding-bottom: 80px;
   min-height: 100vh;
 }
 
@@ -140,11 +149,20 @@ main {
 }
 
 .glass-subtle {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: var(--radius-md);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow), 0 0 0 1px rgba(255,255,255,0.04) inset;
 }
 
 .text-center { text-align: center; }
