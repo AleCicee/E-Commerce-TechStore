@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const { validateEnv, getAllowedOrigins } = require('./config/env');
 
 const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');
@@ -10,12 +11,18 @@ const uploadRoutes = require('./routes/upload');
 
 const app = express();
 
+validateEnv();
+
+// Basic security headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
 // CORS
-const allowedOrigins = [
-  process.env.FRONTEND_URL,
-  'http://localhost:5500',
-  'http://localhost:3000'
-].filter(Boolean);
+const allowedOrigins = getAllowedOrigins();
 
 app.use(cors({
   origin: allowedOrigins,

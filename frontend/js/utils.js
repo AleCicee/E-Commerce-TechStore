@@ -187,5 +187,37 @@ function initNavbar() {
   }
 }
 
+/* ========== BACKEND WAKE-UP ========== */
+async function pingBackendOnLoad() {
+  if (typeof BACKEND_BASE_URL === 'undefined') return;
+
+  const doPing = async (timeoutMs) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      await fetch(`${BACKEND_BASE_URL}/api/health`, {
+        method: 'GET',
+        cache: 'no-store',
+        signal: controller.signal
+      });
+      return true;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const firstTry = await doPing(10000);
+  if (!firstTry) {
+    setTimeout(() => {
+      doPing(10000).catch(() => {});
+    }, 1200);
+  }
+}
+
 // Init navbar on DOM ready
-document.addEventListener('DOMContentLoaded', initNavbar);
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  pingBackendOnLoad().catch(() => {});
+});

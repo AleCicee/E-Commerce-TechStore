@@ -1,141 +1,170 @@
-# 🛒 TechStore — E-Commerce Liquid Glass
+# TechStore - E-Commerce Liquid Glass
 
 <div align="center">
 
-**Un e-commerce moderno per prodotti tech, con design ispirato al Liquid Glass di iOS 26.**
+E-commerce full-stack didattico e portfolio-ready, con frontend su Vercel e backend su Render.
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Vercel-000?style=for-the-badge&logo=vercel)](https://frontend-one-sigma-91.vercel.app)
-[![Backend API](https://img.shields.io/badge/⚡_API-Render-46E3B7?style=for-the-badge&logo=render)](https://e-commerce-techstore-how2.onrender.com/api/health)
-[![GitHub Repo](https://img.shields.io/badge/📦_Repo-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/AleCicee/E-Commerce-TechStore)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000?style=for-the-badge&logo=vercel)](https://frontend-one-sigma-91.vercel.app)
+[![Backend API](https://img.shields.io/badge/API-Render-46E3B7?style=for-the-badge&logo=render)](https://e-commerce-techstore-how2.onrender.com/api/health)
+[![GitHub Repo](https://img.shields.io/badge/Repo-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/AleCicee/E-Commerce-TechStore)
 
 </div>
 
----
+## Quick Start
 
-## 🔗 Link
+### Prerequisiti
+- Node.js 18+
+- account Supabase
+- account Render e Vercel
+
+### Setup locale
+1. Clona il repository.
+2. Crea `backend/.env` a partire da `backend/.env.example`.
+3. Esegui da root:
+	 - `npm run install:all`
+	 - `npm run seed` (opzionale)
+	 - `npm run start`
+
+Backend locale su `http://localhost:3000`.
+
+## Link Produzione
 
 | Servizio | URL |
-|----------|-----|
-| **Frontend** | [frontend-one-sigma-91.vercel.app](https://frontend-one-sigma-91.vercel.app) |
-| **Backend API** | [e-commerce-techstore-how2.onrender.com](https://e-commerce-techstore-how2.onrender.com/api/health) |
-| **Repository** | [github.com/AleCicee/E-Commerce-TechStore](https://github.com/AleCicee/E-Commerce-TechStore) |
+|---|---|
+| Frontend | https://frontend-one-sigma-91.vercel.app |
+| Backend Health | https://e-commerce-techstore-how2.onrender.com/api/health |
+| Repository | https://github.com/AleCicee/E-Commerce-TechStore |
 
-> ⚠️ Il backend su Render (piano gratuito) va in sleep dopo 15 minuti di inattività. La prima richiesta può richiedere ~30 secondi per il cold start.
+Nota: il backend Render (piano free) puo andare in sleep. Il frontend effettua ping automatico all'avvio per ridurre il cold start.
 
----
+## Feature Principali
 
-## 🔐 Accesso & Login
+### Utente
+- Catalogo prodotti multi-categoria
+- Ricerca, filtri e ordinamento
+- Sconti con prezzo originale barrato
+- Carrello in localStorage
+- Checkout simulato
+- Storico ordini personale
 
-Puoi registrare un nuovo account oppure usare le credenziali di test:
+### Admin
+- CRUD prodotti con upload immagini
+- Gestione sconti temporizzati
+- Gestione stato ordini
 
-| Ruolo | Email | Password | Accesso |
-|-------|-------|----------|---------|
-| **Admin** | `admin@test.com` | `admin123` | Dashboard admin, gestione prodotti/sconti/ordini |
-| **Utente** | `user@test.com` | `user123` | Navigazione, carrello, checkout, storico ordini |
+### UI
+- Design Liquid Glass / glassmorphism
+- Gradiente mesh animato
+- Layout responsive desktop/tablet/mobile
 
-### Come accedere
-1. Vai su [**TechStore**](https://frontend-one-sigma-91.vercel.app)
-2. Clicca **Accedi** nella navbar
-3. Inserisci email e password
-4. Se accedi come admin, vedrai il link **Admin** nella navbar
-
----
-
-## ✨ Funzionalità
-
-### 🛍️ Esperienza Utente
-- **Catalogo** — 50 prodotti tech reali con immagini, suddivisi in 6 categorie (Smartphone, Laptop, Tablet, Audio, Wearable, Accessori)
-- **Ricerca & Filtri** — Barra di ricerca in tempo reale, filtro per categoria, ordinamento per prezzo/nome
-- **Sconti** — Badge percentuale sui prodotti scontati con prezzo originale barrato
-- **Carrello** — Aggiunta/rimozione prodotti, modifica quantità, totale aggiornato (salvato nel browser)
-- **Checkout** — Form con dati spedizione e pagamento simulato
-- **Storico Ordini** — Visualizza i tuoi ordini con dettagli e stato di avanzamento
-
-### 🔧 Dashboard Admin
-- **Gestione Catalogo** — Crea, modifica ed elimina prodotti con upload immagine
-- **Gestione Sconti** — Applica sconti percentuali con data inizio/fine
-- **Gestione Ordini** — Visualizza tutti gli ordini e aggiorna lo stato (In elaborazione → Spedito → Consegnato / Annullato)
-
-### 🎨 Design Liquid Glass
-- Estetica **glassmorphism** con `backdrop-filter: blur()` e bordi semitrasparenti
-- Sfondo a **gradiente mesh animato**
-- Card con effetti hover (translateY + scale)
-- Animazioni CSS con stagger sulla griglia prodotti
-- **Fully responsive**: desktop, tablet e mobile
-
----
-
-## 🏗️ Tech Stack
+## Stack
 
 | Layer | Tecnologia |
-|-------|-----------|
-| **Frontend** | HTML5, CSS3 (Flexbox, Grid, backdrop-filter), JavaScript vanilla |
-| **Backend** | Node.js, Express.js |
-| **Database** | Supabase (PostgreSQL) |
-| **Storage** | Supabase Storage |
-| **Autenticazione** | JWT + bcrypt |
-| **Deploy Frontend** | Vercel |
-| **Deploy Backend** | Render |
+|---|---|
+| Frontend | HTML, CSS, JavaScript vanilla |
+| Backend | Node.js, Express |
+| Database | Supabase PostgreSQL |
+| Storage | Supabase Storage |
+| Auth | JWT + bcrypt |
+| Frontend Deploy | Vercel |
+| Backend Deploy | Render |
 
----
-
-## 📡 API Endpoints
+## API Overview
 
 Base URL: `https://e-commerce-techstore-how2.onrender.com/api`
 
-| Metodo | Endpoint | Auth | Descrizione |
-|--------|----------|------|-------------|
-| `GET` | `/health` | — | Health check |
-| `POST` | `/auth/register` | — | Registrazione |
-| `POST` | `/auth/login` | — | Login (restituisce JWT) |
-| `GET` | `/products` | — | Lista prodotti con sconti |
-| `GET` | `/products/categories` | — | Categorie disponibili |
-| `GET` | `/products/:id` | — | Dettaglio prodotto |
-| `POST` | `/products` | Admin | Crea prodotto |
-| `PUT` | `/products/:id` | Admin | Modifica prodotto |
-| `DELETE` | `/products/:id` | Admin | Elimina prodotto |
-| `POST` | `/upload` | Admin | Upload immagine |
-| `GET` | `/discounts` | — | Sconti attivi |
-| `POST` | `/discounts` | Admin | Crea sconto |
-| `DELETE` | `/discounts/:id` | Admin | Elimina sconto |
-| `POST` | `/orders` | User | Crea ordine |
-| `GET` | `/orders/my` | User | I miei ordini |
-| `GET` | `/orders/all` | Admin | Tutti gli ordini |
-| `PUT` | `/orders/:id/status` | Admin | Aggiorna stato |
+| Metodo | Endpoint | Auth | Scopo |
+|---|---|---|---|
+| GET | `/health` | No | Health check |
+| POST | `/auth/register` | No | Registrazione |
+| POST | `/auth/login` | No | Login JWT |
+| GET | `/products` | No | Lista prodotti |
+| GET | `/products/categories` | No | Categorie |
+| GET | `/products/:id` | No | Dettaglio prodotto |
+| POST | `/products` | Admin | Crea prodotto |
+| PUT | `/products/:id` | Admin | Aggiorna prodotto |
+| DELETE | `/products/:id` | Admin | Elimina prodotto |
+| POST | `/upload` | Admin | Upload immagine |
+| GET | `/discounts` | No | Sconti attivi |
+| POST | `/discounts` | Admin | Crea sconto |
+| DELETE | `/discounts/:id` | Admin | Elimina sconto |
+| POST | `/orders` | User | Crea ordine |
+| GET | `/orders/my` | User | Ordini utente |
+| GET | `/orders/all` | Admin | Ordini globali |
+| PUT | `/orders/:id/status` | Admin | Aggiorna stato ordine |
 
----
-
-## 📂 Struttura del Progetto
+## Struttura Repository (Ottimizzata)
 
 ```
 E-Commerce/
-├── backend/              # API Node.js/Express
-│   ├── config/           # Configurazione Supabase
-│   ├── middleware/        # Auth JWT & ruoli
-│   ├── routes/           # Endpoint API (auth, products, orders, discounts, upload)
-│   ├── seeds/            # Script seed (admin + 50 prodotti)
-│   └── server.js         # Entry point
-├── frontend/             # UI statica
-│   ├── css/              # Stili (global, components, animations, pages)
-│   ├── js/               # Logica (auth, products, cart, checkout, orders, admin)
-│   ├── index.html        # Homepage / Vetrina
-│   ├── login.html        # Login
-│   ├── register.html     # Registrazione
-│   ├── cart.html         # Carrello
-│   ├── checkout.html     # Checkout
-│   ├── orders.html       # Storico ordini
-│   └── admin.html        # Dashboard admin
+├── backend/                        # API Express pronta per Render
+│   ├── config/                     # Supabase + env validation
+│   ├── middleware/                 # JWT/authz
+│   ├── routes/                     # endpoint REST
+│   ├── seeds/                      # seed utenti/prodotti
+│   ├── .env.example                # template variabili ambiente
+│   ├── package.json
+│   └── server.js
+├── frontend/                       # static app pronta per Vercel
+│   ├── css/
+│   ├── js/
+│   ├── *.html
+│   └── vercel.json
+├── docs/                           # documentazione tecnica e teoria
+│   └── PROGRAM_THEORY_AND_CODE_REFERENCE.md
+├── scripts/
+│   └── health-check.js
+├── render.yaml                     # blueprint deploy Render
+├── package.json                    # script root per studenti
+├── .gitignore
 └── README.md
 ```
 
----
+## Script Utili
 
-## 👤 Autore
+Da root:
+- `npm run install:all` installa dipendenze backend
+- `npm run start` avvia backend
+- `npm run dev` avvia backend in watch mode
+- `npm run seed` esegue seed completo
+- `npm run health` esegue health check
 
-**Alessandro Cicerchia** — [@AleCicee](https://github.com/AleCicee)
+Da `backend/`:
+- `npm run setup:supabase`
+- `npm run seed:admin`
+- `npm run seed:products`
 
----
+## Deploy Notes
 
-## 📄 Licenza
+### Render
+- usa `render.yaml` oppure configura manualmente:
+	- root dir: `backend`
+	- build: `npm install`
+	- start: `npm start`
+	- health: `/api/health`
 
-Progetto dimostrativo — uso libero per scopi educativi.
+### Vercel
+- deploy cartella `frontend`
+- config headers in `frontend/vercel.json`
+
+## Sicurezza
+
+- Mai committare `.env`
+- Versionare solo `.env.example`
+- Secret in variabili ambiente Render/Vercel
+- CORS con origini controllate
+- Password hashate con bcrypt
+
+## Per Studenti
+
+Per una spiegazione completa di teoria, codice e flussi applicativi leggi:
+
+`docs/PROGRAM_THEORY_AND_CODE_REFERENCE.md`
+
+## Autore
+
+Alessandro Cicerchia - https://github.com/AleCicee
+
+## Licenza
+
+Uso educativo e dimostrativo.
