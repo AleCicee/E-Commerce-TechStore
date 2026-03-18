@@ -17,7 +17,17 @@ function getAllowedOrigins() {
   return [...new Set([...fromEnv, ...defaults])];
 }
 
+function getPrimaryFrontendUrl() {
+  const fromEnv = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  return fromEnv[0] || 'http://localhost:5500';
+}
+
 module.exports = {
   validateEnv,
-  getAllowedOrigins
+  getAllowedOrigins,
+  getPrimaryFrontendUrl
 };
